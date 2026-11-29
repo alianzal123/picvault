@@ -1,7 +1,7 @@
 # Dependency vulnerability notes
 
-`npm audit` reports [N] vulnerabilities (all in devDependencies; counts
-varied between 45 and 49 across runs).
+`npm audit` reports 40 vulnerabilities (2 moderate, 34 high, 4 critical),
+all in devDependencies. Counts varied between 40 and 49 across runs.
 
 ## Production dependencies
 
