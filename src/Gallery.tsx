@@ -52,7 +52,10 @@ export default function Gallery({ signOut }: { signOut?: () => void }) {
       path: ({ identityId }) => `photos/${identityId}/${file.name}`,
       data: file,
     }).result;
-    await client.models.Photo.create({ title: file.name, s3Key: result.path });
+    await client.models.Photo.create({
+        title: file.name,
+        s3Key: result.path,
+      } as never);;
   };
 
   const callRest = async () => {
