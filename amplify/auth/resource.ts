@@ -10,10 +10,14 @@ export const auth = defineAuth({
         clientSecret: secret('GOOGLE_CLIENT_SECRET'),
         scopes: ['email', 'profile', 'openid'],
       },
-      callbackUrls: ['http://localhost:5173/',
-  'https://main.d1o02srwxtwn9.amplifyapp.com/'],
-      logoutUrls: ['http://localhost:5173/',
-  'https://main.d1o02srwxtwn9.amplifyapp.com/'],
+      callbackUrls: [
+        'http://localhost:5173/',
+        'https://main.d1o02srwxtwn9.amplifyapp.com/',
+      ],
+      logoutUrls: [
+        'http://localhost:5173/',
+        'https://main.d1o02srwxtwn9.amplifyapp.com/',
+      ],
     },
   },
   groups: ['Admins', 'Users'],

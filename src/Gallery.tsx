@@ -53,9 +53,9 @@ export default function Gallery({ signOut }: { signOut?: () => void }) {
       data: file,
     }).result;
     await client.models.Photo.create({
-        title: file.name,
-        s3Key: result.path,
-      } as never);;
+      title: file.name,
+      s3Key: result.path,
+    } as never);
   };
 
   const callRest = async () => {
@@ -72,7 +72,9 @@ export default function Gallery({ signOut }: { signOut?: () => void }) {
   return (
     <div style={{ padding: 20 }}>
       <h1>PicVault</h1>
-      <p>Your groups: {groups.join(', ') || '(none yet, sign out and in again)'}</p>
+      <p>
+        Your groups: {groups.join(', ') || '(none yet, sign out and in again)'}
+      </p>
       <button onClick={signOut}>Sign out</button>
       <hr />
       <input type="file" accept="image/*" onChange={upload} />

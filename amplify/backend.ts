@@ -26,9 +26,13 @@ const api = new RestApi(apiStack, 'PicVaultRestApi', {
   },
 });
 
-const authorizer = new CognitoUserPoolsAuthorizer(apiStack, 'CognitoAuthorizer', {
-  cognitoUserPools: [backend.auth.resources.userPool],
-});
+const authorizer = new CognitoUserPoolsAuthorizer(
+  apiStack,
+  'CognitoAuthorizer',
+  {
+    cognitoUserPools: [backend.auth.resources.userPool],
+  }
+);
 
 const integration = new LambdaIntegration(backend.restHandler.resources.lambda);
 
